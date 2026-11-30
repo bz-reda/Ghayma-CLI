@@ -72,6 +72,6 @@ Hidden, kept for old scripts: `site add`, `domain add|remove`, `env remove`, and
 - **A project can have no site.** `init --no-site` and `link --no-site` are valid, and the first deploy creates `main`. Before refusing for a missing site, confirm against the API: a config file alone can be out of date.
 - **`--prod` is a warned no-op.** A deployment is production when its target site is a production site.
 - **Env vars** can be inherited from the project's default site: the listing's `env_vars` are the site's own rows (what the replace-all PUT takes), `vars` is the resolved ladder. `env delete` uses the per-key DELETE and falls back to read-modify-write.
-- **Legacy file names are read, never written**: an existing project's old config and ignore files still work as a fallback. Do not remove that reading without the maintainer's decision.
+- **Legacy file names are read, never written**: an existing project's old config and ignore files still work as a fallback. Remove a legacy fallback when you come across it, once nothing still uses it, and say in the PR how you know. What cannot be checked from here counts as possible use (the old config file may still sit in a customer's project folder): leave that one and say so.
 - Version info is injected with `-ldflags` (`Makefile`).
 - `docs/superpowers/plans/` holds dated plans, not the current design.
